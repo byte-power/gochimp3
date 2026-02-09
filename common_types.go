@@ -7,12 +7,12 @@ import (
 
 // APIError is what the what the api returns on error
 type APIError struct {
-	Type            string `json:"type,omitempty"`
-	Title           string `json:"title,omitempty"`
-	Status          int    `json:"status,omitempty"`
-	Detail          string `json:"detail,omitempty"`
-	Instance        string `json:"instance,omitempty"`
-	ReferenceNumber string `json:"ref_no,omitempty"`
+	Type            string      `json:"type,omitempty"`
+	Title           string      `json:"title,omitempty"`
+	Status          interface{} `json:"status,omitempty"`
+	Detail          string      `json:"detail,omitempty"`
+	Instance        string      `json:"instance,omitempty"`
+	ReferenceNumber string      `json:"ref_no,omitempty"`
 	Errors          []struct {
 		Field   string `json:"field"`
 		Message string `json:"message"`
@@ -20,7 +20,7 @@ type APIError struct {
 }
 
 func (err *APIError) String() string {
-	return fmt.Sprintf("%d : %s : %s : %s : %s", err.Status, err.Type, err.Title, err.Detail, err.Errors)
+	return fmt.Sprintf("%v : %s : %s : %s : %s", err.Status, err.Type, err.Title, err.Detail, err.Errors)
 }
 
 func (err *APIError) Error() string {
